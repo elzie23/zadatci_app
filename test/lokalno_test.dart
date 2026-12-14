@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zadatci_app/baza.dart';
 import 'package:zadatci_app/lokalni_izvor.dart';
 import 'package:zadatci_app/memorijski_izvor.dart';
-//import 'package:zadatci_app/predmemorirani_izvor.dart';
+import 'package:zadatci_app/predmemorirani_izvor.dart';
 import 'package:zadatci_app/zadatci_izvor.dart';
 import 'package:zadatci_app/zadatci_viewmodel.dart';
 

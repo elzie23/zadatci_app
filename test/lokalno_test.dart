@@ -41,4 +41,46 @@ void main() {
     await lokalno.dodaj('Dva zadatka');
     await ocekivano;
   });
+  test(
+    'predmemorirani izvor: s mrežom sprema kopiju, bez mreže je vraća',
+    () async {
+      final mreza = MemorijskiIzvor(odgoda: Duration.zero);
+      final izvor = PredmemoriraniIzvor(mreza, lokalno);
+      final s = await izvor.dohvati();
+      expect(s.length, 4);
+      expect(izvor.izvanMreze, isFalse);
+      expect((await lokalno.dohvati()).length, 4);
+      mreza.neuspjeha = 1;
+      final bez = await izvor.dohvati();
+      expect(bez.length, 4);
+      expect(izvor.izvanMreze, isTrue);
+    },
+  );
+  test('bez mreže i bez kopije javlja pogrešku', () async {
+    final izvor = PredmemoriraniIzvor(
+      MemorijskiIzvor(odgoda: Duration.zero, neuspjeha: 1),
+      lokalno,
+    );
+    expect(izvor.dohvati, throwsA(isA<ZadatciException>()));
+  });
+  test('isti ViewModel radi s predmemoriranim izvorom', () async {
+    final vm = ZadatciViewModel(
+      PredmemoriraniIzvor(MemorijskiIzvor(odgoda: Duration.zero), lokalno),
+    );
+    await vm.ucitaj();
+    expect(vm.stanje, Stanje.uspjeh);
+    expect(await vm.dodaj('Novi zadatak'), isTrue);
+    expect((await lokalno.dohvati()).length, 5);
+  });
+  test('ViewModel javlja izvanMreze kad je popis iz kopije', () async {
+    final mreza = MemorijskiIzvor(odgoda: Duration.zero);
+    final vm = ZadatciViewModel(PredmemoriraniIzvor(mreza, lokalno));
+    await vm.ucitaj();
+    expect(vm.izvanMreze, isFalse);
+    mreza.neuspjeha = 1;
+    await vm.ucitaj();
+    expect(vm.stanje, Stanje.uspjeh);
+    expect(vm.izvanMreze, isTrue);
+    expect(vm.ukupno, 4);
+  });
 }

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'zadatak.dart';
 import 'zadatci_izvor.dart';
+import 'predmemorirani_izvor.dart';
 
 enum Stanje { ucitavanje, uspjeh, greska }
 
@@ -15,6 +16,12 @@ class ZadatciViewModel extends ChangeNotifier {
   final List<Zadatak> _zadatci = [];
   Stanje _stanje = Stanje.ucitavanje;
   String _poruka = '';
+
+  // u klasi ZadatciViewModel, uz ostala polja
+  bool _izvanMreze = false;
+
+  /// True ako je popis došao iz lokalne kopije jer mreža nije dostupna.
+  bool get izvanMreze => _izvanMreze;
 
   UnmodifiableListView<Zadatak> get zadatci => UnmodifiableListView(_zadatci);
   Stanje get stanje => _stanje;
@@ -34,6 +41,8 @@ class ZadatciViewModel extends ChangeNotifier {
       _zadatci
         ..clear()
         ..addAll(podaci);
+      final izvor = _izvor;
+      _izvanMreze = izvor is PredmemoriraniIzvor && izvor.izvanMreze;
       _stanje = Stanje.uspjeh;
     } on ZadatciException catch (e) {
       _poruka = e.poruka;

@@ -174,35 +174,53 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
               if (_vm.zadatci.isEmpty) {
                 return const Center(child: Text('Nema zadataka'));
               }
-              return RefreshIndicator(
-                onRefresh: _vm.ucitaj,
-                child: ListView.builder(
-                  itemCount: _vm.zadatci.length,
-                  itemBuilder: (context, i) {
-                    final z = _vm.zadatci[i];
-                    return ListTile(
-                      onLongPress: () => _urediNaslov(z),
-                      leading: Checkbox(
-                        value: z.zavrsen,
-                        onChanged: (_) => _promijeni(z.id),
+
+              final popis = ListView.builder(
+                itemCount: _vm.zadatci.length,
+                itemBuilder: (context, i) {
+                  final z = _vm.zadatci[i];
+                  return ListTile(
+                    onLongPress: () => _urediNaslov(z),
+                    leading: Checkbox(
+                      value: z.zavrsen,
+                      onChanged: (_) => _promijeni(z.id),
+                    ),
+                    title: Text(
+                      z.naslov,
+                      style: TextStyle(
+                        decoration: z.zavrsen
+                            ? TextDecoration.lineThrough
+                            : null,
                       ),
-                      title: Text(
-                        z.naslov,
-                        style: TextStyle(
-                          decoration: z.zavrsen
-                              ? TextDecoration.lineThrough
-                              : null,
-                        ),
-                      ),
-                      trailing: IconButton(
-                        onPressed: () => _obrisi(z.id),
-                        tooltip: 'Obriši',
-                        icon: const Icon(Icons.delete_outline),
-                      ),
-                    );
-                  },
-                ),
+                    ),
+                    trailing: IconButton(
+                      onPressed: () => _obrisi(z.id),
+                      tooltip: 'Obriši',
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  );
+                },
               );
+
+              final sadrzaj = !_vm.izvanMreze
+                  ? popis
+                  : Column(
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .tertiaryContainer,
+                          padding: const EdgeInsets.all(12),
+                          child: const Text(
+                            'Izvan mreže: prikazana je zadnja spremljena kopija',
+                          ),
+                        ),
+                        Expanded(child: popis),
+                      ],
+                    );
+
+              return RefreshIndicator(onRefresh: _vm.ucitaj, child: sadrzaj);
           }
         },
       ),

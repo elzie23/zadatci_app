@@ -1,13 +1,20 @@
-00:00 +0: loading D:/nramu/zadatci_app/test/zadatci_viewmodel_test.dart
-00:00 +0: ucitaj puni popis i postavlja stanje uspjeh
-00:00 +1: ucitaj javlja pogresku kad izvor ne uspije
-00:00 +2: dodaj odbija prekratak naslov i ne obavještava slušatelje
-00:00 +3: dodaj dodaje zadatak koji vrati izvor
-00:00 +4: dodaj ne mijenja popis kad izvor javi pogrešku
-00:00 +5: promijeniZavrsen mijenja broj završenih
-00:00 +6: obrisi uklanja zadatak i smanjuje ukupno
-00:00 +7: promijeniZavrsen ne mijenja popis kad izvor javi pogrešku
-00:00 +8: obrisi ne mijenja popis kad izvor javi pogrešku
-00:00 +9: promijeniNaslov mijenja naslov zadataka
-00:00 +10: promijeniNaslov ne mijenja popis kad izvor javi pogrešku
-00:00 +11: All tests passed!
+00:00 +0: loading D:/nramu/zadatci_app/test/lokalno_test.dart
+00:00 +0: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +1: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +2: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +3: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +4: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +5: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +6: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +7: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +8: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +9: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +10: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +11: D:/nramu/zadatci_app/test/lokalno_test.dart: lokalni CRUD
+00:00 +12: D:/nramu/zadatci_app/test/lokalno_test.dart: prekratak naslov odbija baza
+00:00 +13: D:/nramu/zadatci_app/test/lokalno_test.dart: prati šalje novi popis nakon promjene
+00:00 +14: D:/nramu/zadatci_app/test/lokalno_test.dart: predmemorirani izvor: s mrežom sprema kopiju, bez mreže je vraća
+00:00 +15: D:/nramu/zadatci_app/test/lokalno_test.dart: bez mreže i bez kopije javlja pogrešku
+00:00 +16: D:/nramu/zadatci_app/test/lokalno_test.dart: isti ViewModel radi s predmemoriranim izvorom
+00:00 +17: D:/nramu/zadatci_app/test/lokalno_test.dart: ViewModel javlja izvanMreze kad je popis iz kopije
+00:00 +18: All tests passed!

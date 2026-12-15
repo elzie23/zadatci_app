@@ -8,8 +8,9 @@ import 'zadatci_izvor.dart';
 class PredmemoriraniIzvor implements ZadatciIzvor {
   final ZadatciIzvor _mreza;
   final LokalniIzvor _lokalno;
-  PredmemoriraniIzvor(this._mreza, this._lokalno);
   bool _izvanMreze = false;
+
+  PredmemoriraniIzvor(this._mreza, this._lokalno);
 
   /// True ako je zadnji dohvat došao iz lokalne kopije.
   bool get izvanMreze => _izvanMreze;

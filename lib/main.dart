@@ -13,6 +13,7 @@ import 'zadatak.dart';
 import 'lokalni_izvor.dart';
 import 'predmemorirani_izvor.dart';
 import 'baza.dart';
+import 'prijava_ekran.dart';
 
 // Vrijednosti dolaze iz env.json: flutter run --dart-define-from-file=env.json
 const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
@@ -50,7 +51,20 @@ class ZadatciApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
       ),
-      home: ZadatciEkran(izvor: izvor),
+      home: StreamBuilder<AuthState>(
+        stream: Supabase.instance.client.auth.onAuthStateChange,
+        builder: (context, snapshot) {
+          final sesija =
+              snapshot.data?.session ??
+              Supabase.instance.client.auth.currentSession;
+
+          if (sesija == null) {
+            return const PrijavaEkran();
+          }
+
+          return ZadatciEkran(key: ValueKey(sesija.user.id), izvor: izvor);
+        },
+      ),
     );
   }
 }
@@ -137,6 +151,13 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
             tooltip: 'Statistika',
             icon: const Icon(Icons.bar_chart),
           ),
+          IconButton(
+            onPressed: () async {
+              await Supabase.instance.client.auth.signOut();
+            },
+            tooltip: 'Odjava',
+            icon: const Icon(Icons.logout),
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -202,25 +223,26 @@ class _ZadatciEkranState extends State<ZadatciEkran> {
                 },
               );
 
-              final sadrzaj = !_vm.izvanMreze
-                  ? popis
-                  : Column(
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .tertiaryContainer,
-                          padding: const EdgeInsets.all(12),
-                          child: const Text(
-                            'Izvan mreže: prikazana je zadnja spremljena kopija',
-                          ),
-                        ),
-                        Expanded(child: popis),
-                      ],
-                    );
+              if (!_vm.izvanMreze) {
+                return RefreshIndicator(onRefresh: _vm.ucitaj, child: popis);
+              }
 
-              return RefreshIndicator(onRefresh: _vm.ucitaj, child: sadrzaj);
+              return RefreshIndicator(
+                onRefresh: _vm.ucitaj,
+                child: Column(
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      color: Theme.of(context).colorScheme.tertiaryContainer,
+                      padding: const EdgeInsets.all(12),
+                      child: const Text(
+                        'Izvan mreže: prikazana je zadnja spremljena kopija',
+                      ),
+                    ),
+                    Expanded(child: popis),
+                  ],
+                ),
+              );
           }
         },
       ),
